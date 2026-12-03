@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0a">
+  <title>Artemis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ui-style="modern">
+  <div id="app">
+    <aside id="side">
+      <div class="brand-row">
+        <div class="brand-wrap">
+          <button class="brand" id="brand-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Artemis menu">
+            <svg class="brand-emblem" viewBox="0 0 36 36" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--accent-soft)"></stop>
+                  <stop offset="1" stop-color="var(--accent)"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M18 2 34 32h-8L18 17 10 32H2L18 2Z" fill="url(#brand-gradient)"></path>
+              <path d="M18 11 14 20h8l-4-9Z" fill="var(--surface)"></path>
+              <path d="M11 24h14v3H11z" fill="url(#brand-gradient)"></path>
+              <path d="M25 5c5 3 8 8 8 14 0 5-2 9-6 12 2-4 3-9 1-14-1-4-2-8-3-12Z" fill="var(--accent-soft)"></path>
+              <path d="M18 5 6 28" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1" stroke-linecap="round"></path>
+            </svg>
+            <span class="brand-wordmark">Artemis</span>
+            <span class="brand-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="brand-menu" id="brand-menu" role="menu" aria-label="Artemis quick menu" hidden>
+            <button type="button" role="menuitem" data-brand-action="settings">Settings</button>
+            <button type="button" role="menuitem" data-brand-action="stats">Stats</button>
+            <button type="button" role="menuitem" data-brand-action="downloads">Downloads</button>
+            <button type="button" role="menuitem" data-brand-action="updates">Check for Updates</button>
+            <div class="brand-menu-divider"></div>
+            <button type="button" role="menuitem" data-brand-action="exit">Exit</button>
+          </div>
+        </div>
+        <div class="side-drag-region" data-tauri-drag-region aria-hidden="true"></div>
+      </div>
+      <nav id="nav">
+        <button class="nav" data-view="library"><span class="ic">▦</span>Library<em id="n-lib"></em></button>
+        <button class="nav" data-view="favorites"><span class="ic">★</span>Favorites</button>
+        <button class="nav" data-view="recent"><span class="ic">◷</span>Recently played</button>
+        <button class="nav" data-view="stats"><span class="ic" aria-hidden="true">▥</span>Stats</button>
+        <button class="nav" data-view="downloads"><span class="ic">↓</span>Downloads<b id="n-dl" class="badge" hidden></b></button>
+      </nav>
+      <div class="side-h">Collections</div>
+      <nav id="collections"></nav>
+      <div class="side-foot">
+        <div id="ext-status" class="ext" aria-label="Archive extractors detected"></div>
+        <button class="nav" id="btn-settings"><span class="ic">⚙</span>Settings</button>
+      </div>
+    </aside>
+
+    <main>
+      <div id="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-layer"><img alt="" loading="lazy" decoding="async"></div>
+        <div class="ambient-layer"><img alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <header id="top">
+        <label class="search-wrap">
+          <input id="search" type="search" placeholder="Search your library..." aria-label="Search your library" spellcheck="false" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <div class="sort-wrap">
+          <select id="sort" title="Sort" aria-label="Sort library">
+          <option value="title">Name</option>
+          <option value="recent">Last played</option>
+          <option value="playtime">Most played</option>
+          <option value="added">Recently added</option>
+          </select>
+        </div>
+        <div class="top-drag-region" data-tauri-drag-region aria-hidden="true"></div>
+        <label id="zoom-wrap" class="zoom-ctl" title="Poster grid size">
+          <span class="zoom-ic" aria-hidden="true">⊞</span>
+          <input id="zoom" type="range" min="130" max="230" step="5" value="170" aria-label="Poster grid size">
+          <span id="zoom-lbl" class="zoom-lbl">Medium</span>
+        </label>
+        <div id="add-wrap">
+          <button id="btn-add" class="btn primary">+ Add</button>
+          <div id="add-menu" hidden>
+            <button data-add="scan">Scan a folder of games</button>
+            <button data-add="game">Add a game manually</button>
+            <button data-add="dl">Download from a URL</button>
+          </div>
+        </div>
+        <div id="window-controls" aria-label="Window controls">
+          <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize" title="Minimize">—</button>
+          <button type="button" class="window-control" data-window-action="toggle-maximize" aria-label="Maximize or restore" title="Maximize / Restore">□</button>
+          <button type="button" class="window-control close" data-window-action="close" aria-label="Close" title="Close">✕</button>
+        </div>
+      </header>
+      <section id="view"></section>
+    </main>
+  </div>
+  <div id="queue-action-root" aria-live="polite"></div>
+  <div id="install-move-status" class="sr-only" aria-live="polite"></div>
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="ctx-menu" class="ctx-menu" hidden role="menu"></div>
+  <div id="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>
